@@ -1,0 +1,212 @@
+/* ==========================================
+   Responsive Image Slider
+   Author: Sandesh Chaudhary
+========================================== */
+
+/* Reset */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+/* Slider Container */
+
+.slider{
+
+    position:relative;
+    width:90%;
+    max-width:900px;
+
+    overflow:hidden;
+
+    border-radius:12px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.3);
+
+    background:white;
+}
+
+/* Slide Track */
+
+.slides{
+
+    display:flex;
+
+    transition:transform .6s ease-in-out;
+
+}
+
+/* Images */
+
+.slides img{
+
+    width:100%;
+
+    flex-shrink:0;
+
+    height:500px;
+
+    object-fit:cover;
+
+}
+
+/* Navigation Buttons */
+
+.prev,
+.next{
+
+    position:absolute;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    background:rgba(0,0,0,.5);
+
+    color:white;
+
+    border:none;
+
+    padding:15px 18px;
+
+    cursor:pointer;
+
+    font-size:28px;
+
+    transition:.3s;
+
+    z-index:100;
+
+}
+
+.prev{
+
+    left:10px;
+
+}
+
+.next{
+
+    right:10px;
+
+}
+
+.prev:hover,
+.next:hover{
+
+    background:#0077cc;
+
+}
+
+/* Dots */
+
+.dots{
+
+    position:absolute;
+
+    bottom:20px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.dot{
+
+    width:15px;
+
+    height:15px;
+
+    border-radius:50%;
+
+    background:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    opacity:.6;
+
+}
+
+.dot.active{
+
+    background:#0077cc;
+
+    transform:scale(1.2);
+
+    opacity:1;
+
+}
+
+/* ===========================
+   Responsive Design
+=========================== */
+
+@media (max-width:768px){
+
+.slides img{
+
+    height:350px;
+
+}
+
+.prev,
+.next{
+
+    font-size:22px;
+
+    padding:12px;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.slider{
+
+    width:95%;
+
+}
+
+.slides img{
+
+    height:250px;
+
+}
+
+.prev,
+.next{
+
+    font-size:18px;
+
+    padding:10px;
+
+}
+
+.dot{
+
+    width:12px;
+
+    height:12px;
+
+}
+
+}
