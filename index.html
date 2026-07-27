@@ -1,34 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Responsive Image Slider</title>
+    <title>Sandesh Chaudhary | Portfolio</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="slider">
+<header>
+    <h1>Sandesh Chaudhary</h1>
+    <p>Bachelor of Information Technology (BIT)</p>
+</header>
 
-    <div class="slides">
+<main>
 
-        <img src="images/image1.jpeg" alt="Image 1">
-        <img src="images/image2.jpeg" alt="Image 2">
-        <img src="images/image3.jpeg" alt="Image 3">
-        <img src="images/image4.jpeg" alt="Image 4">
+    <section class="slider">
 
-    </div>
+        <button class="btn prev">&#10094;</button>
 
-    <button class="prev">&#10094;</button>
+        <div class="slider-wrapper">
 
-    <button class="next">&#10095;</button>
+            <div class="slider-track">
+
+                <div class="slide">
+                    <img src="images/image1.jpeg" alt="Profile">
+                </div>
+
+                <div class="slide">
+                    <img src="images/image2.jpeg" alt="Work Experience">
+                </div>
+
+                <div class="slide">
+                    <img src="images/image3.jpeg" alt="Education">
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="btn next">&#10095;</button>
+
+    </section>
 
     <div class="dots"></div>
 
-</div>
+    <section class="info">
+
+        <h2>About Me</h2>
+
+        <p>
+            I am Sandesh Chaudhary, a Bachelor of Information Technology (BIT)
+            student. I have experience in customer service and enjoy learning
+            web development, programming, and networking.
+        </p>
+
+        <h2>Skills</h2>
+
+        <ul>
+            <li>HTML & CSS</li>
+            <li>JavaScript</li>
+            <li>Customer Service</li>
+            <li>Communication</li>
+            <li>Problem Solving</li>
+        </ul>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Sandesh Chaudhary</p>
+</footer>
 
 <script src="slider.js"></script>
 

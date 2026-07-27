@@ -1,163 +1,68 @@
-// =========================================
-// Responsive Image Slider
-// Author: Sandesh Chaudhary
-// =========================================
-
-// Select elements
-const slides = document.querySelector(".slides");
-const images = document.querySelectorAll(".slides img");
+const track = document.querySelector(".slider-track");
+const slides = document.querySelectorAll(".slide");
 const prevBtn = document.querySelector(".prev");
 const nextBtn = document.querySelector(".next");
 const dotsContainer = document.querySelector(".dots");
 
-// Current slide index
 let currentIndex = 0;
+const totalSlides = slides.length;
 
-// Total number of slides
-const totalSlides = images.length;
-
-// -----------------------------------------
-// Create indicator dots dynamically
-// -----------------------------------------
-
-images.forEach((_, index) => {
-
+// Create dots dynamically
+slides.forEach((slide, index) => {
     const dot = document.createElement("span");
-
     dot.classList.add("dot");
 
     if (index === 0) {
         dot.classList.add("active");
     }
 
-    // Click on dot
     dot.addEventListener("click", () => {
-
         currentIndex = index;
-
         updateSlider();
-
     });
 
     dotsContainer.appendChild(dot);
-
 });
 
-// Select all dots
 const dots = document.querySelectorAll(".dot");
 
-// -----------------------------------------
-// Update Slider Position
-// -----------------------------------------
+// Update slider
+function updateSlider() {
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
 
-const updateSlider = () => {
-
-    slides.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-    updateDots();
-
-};
-
-// -----------------------------------------
-// Update Active Dot
-// -----------------------------------------
-
-const updateDots = () => {
-
-    dots.forEach(dot => {
-
-        dot.classList.remove("active");
-
-    });
-
+    dots.forEach(dot => dot.classList.remove("active"));
     dots[currentIndex].classList.add("active");
+}
 
-};
-
-// -----------------------------------------
-// Next Button
-// -----------------------------------------
-
+// Next button
 nextBtn.addEventListener("click", () => {
-
     currentIndex++;
 
     if (currentIndex >= totalSlides) {
-
-        currentIndex = 0; // Infinite Loop
-
+        currentIndex = 0;
     }
 
     updateSlider();
-
 });
 
-// -----------------------------------------
-// Previous Button
-// -----------------------------------------
-
+// Previous button
 prevBtn.addEventListener("click", () => {
-
     currentIndex--;
 
     if (currentIndex < 0) {
-
-        currentIndex = totalSlides - 1; // Infinite Loop
-
+        currentIndex = totalSlides - 1;
     }
 
     updateSlider();
-
 });
 
-// -----------------------------------------
-// Keyboard Navigation
-// -----------------------------------------
+// Auto Slide (every 3 seconds)
+setInterval(() => {
+    currentIndex++;
 
-document.addEventListener("keydown", (event) => {
-
-    if (event.key === "ArrowRight") {
-
-        nextBtn.click();
-
+    if (currentIndex >= totalSlides) {
+        currentIndex = 0;
     }
 
-    if (event.key === "ArrowLeft") {
-
-        prevBtn.click();
-
-    }
-
-});
-
-// -----------------------------------------
-// Auto Slide (Every 4 Seconds)
-// -----------------------------------------
-
-let autoSlide = setInterval(() => {
-
-    nextBtn.click();
-
-}, 4000);
-
-// Pause Auto Slide on Mouse Hover
-
-const slider = document.querySelector(".slider");
-
-slider.addEventListener("mouseenter", () => {
-
-    clearInterval(autoSlide);
-
-});
-
-// Resume Auto Slide
-
-slider.addEventListener("mouseleave", () => {
-
-    autoSlide = setInterval(() => {
-
-        nextBtn.click();
-
-    }, 4000);
-
-});
+    updateSlider();
+}, 3000);
